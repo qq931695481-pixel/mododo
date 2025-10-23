@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>神庙互动图</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      position: relative;
+      max-width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .main-image {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+    .hotspot {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255, 215, 0, 0.7);
+      border-radius: 50%;
+      border: 2px solid white;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .dialogue {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 800px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 3px solid #ffd700;
+      border-radius: 20px;
+      padding: 15px 20px;
+      display: none;
+      align-items: flex-end;
+      gap: 15px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .character {
+      max-height: 300px;
+      width: auto;
+      transition: all 0.3s ease;
+    }
+
+    .text-box {
+      color: #fff;
+      font-size: 1.2rem;
+      line-height: 1.6rem;
+      flex: 1;
+      position: relative;
+      padding: 10px 15px;
+      border-left: 3px solid #ffd700;
+    }
+
+    .name {
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 5px;
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 22px;
+      color: #ffd700;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="AI_20231229_82.png" class="main-image" alt="背景图" />
+    <!-- 热点区域 -->
+    <div class="hotspot" id="spot-left" style="top: 55%; left: 42%;"></div>
+    <div class="hotspot" id="spot-right" style="top: 55%; left: 58%;"></div>
+  </div>
+
+  <!-- 对话框 -->
+  <div class="dialogue" id="dialogue">
+    <span class="close-btn" onclick="closeDialogue()">✕</span>
+    <img id="char-img" class="character" src="" alt="角色图" />
+    <div class="text-box">
+      <div class="name" id="char-name"></div>
+      <div id="char-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const dialogue = document.getElementById('dialogue');
+    const charImg = document.getElementById('char-img');
+    const charName = document.getElementById('char-name');
+    const charText = document.getElementById('char-text');
+
+    document.getElementById('spot-left').addEventListener('click', () => {
+      showDialogue('xl.png', '雪莉', '这座神庙的秘密，隐藏在光影之间。若你能解开它，也许能见证古代智慧的奇迹。', 'left');
+    });
+
+    document.getElementById('spot-right').addEventListener('click', () => {
+      showDialogue('nl.png', '南领', '记录，是通往真理的钥匙。每一块石壁，都在诉说时间的故事。', 'right');
+    });
+
+    function showDialogue(imgSrc, name, text, side) {
+      dialogue.style.display = 'flex';
+      charImg.src = imgSrc;
+      charName.textContent = name;
+      charText.textContent = text;
+
+      // 角色图位置调整（左边或右边出现）
+      if (side === 'left') {
+        dialogue.style.flexDirection = 'row';
+      } else {
+        dialogue.style.flexDirection = 'row-reverse';
+      }
+    }
+
+    function closeDialogue() {
+      dialogue.style.display = 'none';
+    }
+
+    // 点击背景图时关闭对话
+    document.querySelector('.container').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('hotspot')) {
+        closeDialogue();
+      }
+    });
+  </script>
+</body>
+</html>
